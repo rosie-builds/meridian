@@ -1,76 +1,138 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>MERIDIAN — شاشات التصميم</title>
+<html lang="en"><head><meta charset="utf-8"><title>MERIDIAN</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
 <style>
-  :root { --ink:#0B0C0E; --acc:#F2A33C; --soft:#F4F2EE; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--soft); color:var(--ink);
-          font-family:system-ui,'Segoe UI',Tahoma,sans-serif; }
-  .wrap { max-width:1060px; margin:0 auto; padding:0 20px 64px; }
-  header { display:flex; align-items:flex-end; gap:14px; flex-wrap:wrap; padding:34px 0 6px; }
-  h1 { margin:0; font-size:28px; font-weight:800; letter-spacing:-.4px; }
-  .en { font-size:12px; letter-spacing:2.4px; opacity:.55; font-weight:700; padding-bottom:4px; }
-  .tag { margin-inline-start:auto; font-size:13px; font-weight:600; opacity:.7;
-          background:#fff; border:1px solid rgba(0,0,0,.08); padding:8px 14px; border-radius:999px; }
-  .rule { height:3px; width:64px; background:var(--acc); border-radius:2px; margin:16px 0 28px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
-  a.card { display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid rgba(0,0,0,.09);
-            border-radius:16px; padding:18px; transition:.15s; }
-  a.card:hover { border-color:var(--acc); transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.08); }
-  .card b { display:block; font-size:15px; font-weight:800; margin-bottom:6px; }
-  .card span { display:block; font-size:12.5px; opacity:.6; line-height:1.7; }
-  .card .file { display:inline-block; width:auto; margin-top:12px; font-size:11px; font-weight:700;
-                 color:var(--acc); background:var(--soft); border-radius:6px; padding:3px 8px; direction:ltr; }
-  footer { margin-top:36px; font-size:12px; opacity:.55; line-height:1.9; }
-  @media (max-width:620px) {
-    .tag { order:3; margin-inline-start:0; width:100%; text-align:center; }
-    h1 { font-size:23px; }
-    .wrap { padding:0 16px 48px; }
-  }
-</style>
-</head>
+body{background:var(--ink);color:#fff}
+.wrap{width:1440px;height:900px;position:relative;overflow:hidden;background:var(--ink)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 64px;border-bottom:1px solid rgba(255,255,255,.12)}
+.nav .brand{font-size:19px}
+.nav .links{display:flex;gap:32px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.nav .links span.on{color:#fff}
+.nav .right{display:flex;align-items:center;gap:20px}
+.nav .tel{font-size:12px;font-weight:700;color:rgba(255,255,255,.72);letter-spacing:.04em}
+.nav .cta{height:44px;padding:0 22px;border-radius:6px;background:var(--amber);color:#161007;display:flex;align-items:center;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.hero{display:flex;gap:54px;padding:44px 64px 0}
+.hero .l{width:600px;flex:0 0 auto}
+.hero .mono{color:var(--amber);letter-spacing:.22em;font-size:10px}
+.hero h1{font-family:'Archivo','El Messiri',sans-serif;font-weight:900;font-size:84px;line-height:.86;letter-spacing:-.045em;text-transform:uppercase;margin-top:16px}
+.hero p{font-size:14px;line-height:1.65;color:rgba(255,255,255,.66);margin-top:20px;max-width:470px}
+.hero .cta{display:flex;gap:10px;margin-top:26px}
+.hero .cta .btn{height:52px;padding:0 24px;font-size:11.5px}
+.stats2{display:flex;gap:0;margin-top:34px;border-top:1px solid rgba(255,255,255,.12);padding-top:20px}
+.stats2 div{flex:1;border-right:1px solid rgba(255,255,255,.12);padding-right:14px}
+.stats2 div:last-child{border-right:0}
+.stats2 b{font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:26px;display:block;letter-spacing:-.02em}
+.stats2 span{font-size:8.5px;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.45);display:block;margin-top:5px}
+.hero .r{flex:1;position:relative}
+.hero .r .ph{height:462px;border-radius:8px;overflow:hidden}
+.hero .r .ph img{width:100%;height:100%;object-fit:cover}
+.fc{position:absolute;background:rgba(11,12,14,.86);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:11px 13px;backdrop-filter:blur(8px)}
+.fc.a{left:-22px;bottom:58px}
+.fc.a b{font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:19px;display:block}
+.fc.a span{font-size:8.5px;letter-spacing:.14em;color:var(--amber);font-weight:800}
+.fc.b{right:16px;top:16px;display:flex;align-items:center;gap:8px}
+.fc.b i{width:7px;height:7px;border-radius:999px;background:#31C46B;display:block}
+.fc.b span{font-size:10px;font-weight:700;letter-spacing:.04em}
+.pstrip{display:flex;gap:14px;padding:28px 64px 0}
+.pstrip .hd{width:200px;flex:0 0 auto}
+.pstrip .hd .mono{font-size:9px;letter-spacing:.18em;color:rgba(255,255,255,.45);font-weight:800}
+.pstrip .hd h3{font-family:'Archivo','El Messiri',sans-serif;font-weight:900;font-size:20px;text-transform:uppercase;margin-top:8px;letter-spacing:-.02em}
+.pstrip .hd a{font-size:10.5px;font-weight:800;color:var(--amber);text-decoration:none;letter-spacing:.06em;display:block;margin-top:8px}
+.pcard2{flex:1;position:relative;height:140px;border-radius:6px;overflow:hidden}
+.pcard2 img{width:100%;height:100%;object-fit:cover}
+.pcard2 .ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,10,.92),rgba(8,9,10,.1) 60%)}
+.pcard2 .lb{position:absolute;left:12px;bottom:10px}
+.pcard2 .lb b{font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:12.5px;text-transform:uppercase;display:block}
+.pcard2 .lb span{font-size:9px;color:rgba(255,255,255,.6);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.fabd{position:absolute;right:30px;bottom:26px;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+</style><script>if(window.innerWidth<820&&location.search.indexOf("mobile=1")<0)location.replace("mobile.html");</script></head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>MERIDIAN</h1>
-    <div class="en">CONSTRUCTION</div>
-    <div class="tag">شركة مقاولات وإنشاءات</div>
-  </header>
-  <div class="rule"></div>
-  <div class="grid">
-    <a class="card" href="desktop.html">
-      <b>الموقع — ديسكتوب</b>
-      <span>الصفحة الكاملة على شاشة كبيرة</span>
-      <span class="file">desktop.html</span>
-    </a>
-    <a class="card" href="mobile.html">
-      <b>الموقع — موبايل</b>
-      <span>نفس الموقع بعرض ٣٩٠</span>
-      <span class="file">mobile.html</span>
-    </a>
-    <a class="card" href="admin.html">
-      <b>لوحة التحكم — ديسكتوب</b>
-      <span>أوردرات، منتجات، محذوفات</span>
-      <span class="file">admin.html</span>
-    </a>
-    <a class="card" href="admin-mobile.html">
-      <b>لوحة التحكم — موبايل</b>
-      <span>الأوردرات بكروت</span>
-      <span class="file">admin-mobile.html</span>
-    </a>
-    <a class="card" href="seasons.html">
-      <b>المواسم والخصومات</b>
-      <span>حملات وجدولة خصم جديد</span>
-      <span class="file">seasons.html</span>
-    </a>
+  <div class="nav">
+    <div style="display:flex;align-items:center;gap:46px">
+      <div class="brand"><span class="mk"></span><span>MERIDIAN<small>CONSTRUCTION</small></span></div>
+      <div class="links"><span class="on">Projects</span><span>Services</span><span>Equipment</span><span>Team</span><span>Contact</span></div>
+    </div>
+    <div class="right">
+      <div class="tel">+20 100 555 8899</div>
+      <div class="cta">Request a quote</div>
+    </div>
   </div>
-  <footer>
-    تصميم واجهات ثابت بـ HTML و CSS — بدون build أو مكتبات خارجية.<br />
-    كل الأسماء والأسعار وأرقام التليفونات بيانات تجريبية للعرض. الكود والتفاصيل في <a href="README.md">README</a>.
-  </footer>
+
+  <div class="hero">
+    <div class="l">
+      <div class="mono">Est. 1998 · Cairo · Gulf · Grade 1 contractor</div>
+      <h1>We build<br>what lasts.</h1>
+      <p>Design-build, civil works and industrial construction. 280 projects delivered across Egypt and the Gulf, 1.4 million m² poured, and a zero lost-time record on the last three years of sites.</p>
+      <div class="cta">
+        <div class="btn btn-amber">Start a project</div>
+        <div class="btn btn-out">View our work</div>
+      </div>
+      <div class="stats2">
+        <div><b>280</b><span>PROJECTS</span></div>
+        <div><b>24</b><span>YEARS</span></div>
+        <div><b>1.4M</b><span>M² BUILT</span></div>
+        <div><b>640</b><span>ON PAYROLL</span></div>
+      </div>
+    </div>
+    <div class="r">
+      <div class="ph"><img src="assets/aerial-site.jpg" alt=""></div>
+      <div class="fc a"><b>28</b><span>ACTIVE SITES</span></div>
+      <div class="fc b"><i></i><span>HSE: 412 days without LTI</span></div>
+    </div>
+  </div>
+
+  <div class="pstrip">
+    <div class="hd">
+      <div class="mono">Selected work</div>
+      <h3>Recent projects</h3>
+      <a href="#">All 24 projects →</a>
+    </div>
+    <div class="pcard2"><img src="assets/proj-concrete.jpg" alt=""><div class="ov"></div>
+      <div class="lb"><b>Halcyon Tower</b><span>New Cairo · 2024</span></div></div>
+    <div class="pcard2"><img src="assets/proj-brown.jpg" alt=""><div class="ov"></div>
+      <div class="lb"><b>Nile Link Bridge</b><span>Qalyubia · 2023</span></div></div>
+    <div class="pcard2"><img src="assets/aerial-site.jpg" alt=""><div class="ov"></div>
+      <div class="lb"><b>Logistics Hub</b><span>6th of October · 2022</span></div></div>
+    <div class="pcard2"><img src="assets/proj-stairs.jpg" alt=""><div class="ov"></div>
+      <div class="lb"><b>Azure Residences</b><span>North Coast · 2024</span></div></div>
+  </div>
+
+
+  <div style="display:flex;padding:0 64px;margin-top:22px;border-top:1px solid rgba(255,255,255,.12)">
+    <div style="flex:1;padding:12px 16px 0 0;border-right:1px solid rgba(255,255,255,.12)">
+      <div class="mono" style="font-size:9px;color:var(--amber);font-weight:800;letter-spacing:.16em">01</div>
+      <div style="font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:12px;text-transform:uppercase;margin-top:7px">Design-build</div>
+      <div style="font-size:9.5px;color:rgba(255,255,255,.45);margin-top:4px;font-weight:600">One contract, one price</div></div>
+    <div style="flex:1;padding:12px 16px 0;border-right:1px solid rgba(255,255,255,.12)">
+      <div class="mono" style="font-size:9px;color:var(--amber);font-weight:800;letter-spacing:.16em">02</div>
+      <div style="font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:12px;text-transform:uppercase;margin-top:7px">General contracting</div>
+      <div style="font-size:9.5px;color:rgba(255,255,255,.45);margin-top:4px;font-weight:600">Fixed price, weekly reports</div></div>
+    <div style="flex:1;padding:12px 16px 0;border-right:1px solid rgba(255,255,255,.12)">
+      <div class="mono" style="font-size:9px;color:var(--amber);font-weight:800;letter-spacing:.16em">03</div>
+      <div style="font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:12px;text-transform:uppercase;margin-top:7px">Civil &amp; infrastructure</div>
+      <div style="font-size:9.5px;color:rgba(255,255,255,.45);margin-top:4px;font-weight:600">Bridges, roads, water</div></div>
+    <div style="flex:1;padding:12px 16px 0;border-right:1px solid rgba(255,255,255,.12)">
+      <div class="mono" style="font-size:9px;color:var(--amber);font-weight:800;letter-spacing:.16em">04</div>
+      <div style="font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:12px;text-transform:uppercase;margin-top:7px">Industrial &amp; MEP</div>
+      <div style="font-size:9.5px;color:rgba(255,255,255,.45);margin-top:4px;font-weight:600">Plants and process systems</div></div>
+    <div style="flex:1;padding:12px 0 0 16px">
+      <div class="mono" style="font-size:9px;color:var(--amber);font-weight:800;letter-spacing:.16em">05</div>
+      <div style="font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:12px;text-transform:uppercase;margin-top:7px">Renovation</div>
+      <div style="font-size:9.5px;color:rgba(255,255,255,.45);margin-top:4px;font-weight:600">Occupied buildings</div></div>
+  </div>
+
+  <div class="fabd">
+    <div style="display:flex;align-items:center;gap:8px"><span class="fablab">ASK OUR AI</span>
+      <div class="fab ai"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.4-4.2A8 8 0 1121 12z"/><path d="M9 11h6M9 15h4"/></svg></div></div>
+    <div class="fab wa"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-2c1.8 1 3.9 1.6 6.1 1.6h.2C24.6 28.6 30 23.2 30 16.6 30 9.9 24.6 3 16 3zm0 23.3c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.6 1.2 1.2-4.5-.3-.4A11.9 11.9 0 014.5 16C4.5 9.6 9.7 5 16 5c6.4 0 11.5 4.6 11.5 11 0 6.1-5.1 10.3-11.5 10.3z"/><path d="M12.3 10.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.6 4.1 2.3.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3l-1.6-.8c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.2-.5.1-.1 0-.3 0-.4l-.7-1.8z"/></svg></div>
+  </div>
 </div>
-</body>
-</html>
+<!-- site-links -->
+<div style="position:fixed;bottom:12px;left:12px;z-index:2147483000;display:flex;gap:8px;direction:rtl">
+  <a href="screens.html" style="display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;background:rgba(17,24,39,.92);color:#fff;font:700 13px/1 'Cairo','El Messiri',system-ui,'Segoe UI',Tahoma,sans-serif;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.28);direction:rtl">كل الشاشات</a>
+  <a href="admin.html" style="display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;background:rgba(17,24,39,.92);color:#fff;font:700 13px/1 'Cairo','El Messiri',system-ui,'Segoe UI',Tahoma,sans-serif;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.28);direction:rtl">لوحة التحكم ↗</a>
+</div>
+<!-- /site-links -->
+</body></html>
