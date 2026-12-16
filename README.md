@@ -1,2 +1,26 @@
-# meridian
-MERIDIAN — website for a construction and contracting company: projects, services, process and contact. Arabic-first with an English switch. Under construction.
+# MERIDIAN · ميريديان
+
+موقع شركة مقاولات وإنشاءات: المشاريع المنفذة، الخدمات، مراحل التنفيذ، ونموذج تواصل لطلب عرض سعر.
+
+A construction and contracting company website: projects, services, process and a quote request.
+
+> **الحالة: تحت البناء** — الشاشات جاهزة للمراجعة، والكود لسه بيتكتب. الريبو هيتحدّث بالكود وصور الشاشات أول ما البناء يخلص.
+
+<p align="center">
+  <img src="docs/hero.jpg" alt="شاشة التصميم" width="860" />
+</p>
+
+## الشاشات
+
+- **الرئيسية** — هيرو، أرقام الشركة، وأبرز المشاريع.
+- **المشاريع** — معرض مشاريع بالقطاع والحجم.
+- **الخدمات** — المقاولات العامة والتشطيبات والأعمال المدنية.
+- **تواصل معنا** — نموذج طلب عرض سعر.
+
+## التقنية
+
+React + Vite — عربي أولًا مع تبديل إنجليزي، وصفحات ثابتة بدون باك إند.
+
+---
+
+**صاحب المشروع:** Mohamed Ghannem · مشروع من دفعة ١٥ متجر وموقع (ديسمبر ٢٠٢٦).
