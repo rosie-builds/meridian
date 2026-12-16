@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#DCDAD4;font-family:'Space Grotesk','El Messiri',sans-serif}
+.screen{width:390px;height:844px;position:relative;overflow:hidden;background:#F3F3F1;color:#12151A;isolation:isolate}
+.top{background:#12151A;color:#FFFFFF;padding:0 0 14px}
+.sbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 26px;font-size:13px;font-weight:800}
+.apphead{display:flex;align-items:center;justify-content:space-between;padding:2px 20px 0}
+.brand{display:flex;align-items:center;gap:9px}
+.brand .dot{width:26px;height:26px;border-radius:4px;background:#E39A2B;color:#12151A;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.brand b{font-family:'Archivo','El Messiri',sans-serif;font-size:14px;letter-spacing:-.01em;display:block;line-height:1}
+.brand small{font-size:8.5px;font-weight:800;opacity:.6;letter-spacing:.06em}
+.av{width:32px;height:32px;border-radius:999px;background:#E39A2B;color:#12151A;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800}
+.title{padding:16px 20px 0;display:flex;align-items:flex-end;justify-content:space-between}
+.title h1{font-family:'Archivo','El Messiri',sans-serif;font-size:23px;font-weight:700;letter-spacing:-.01em}
+.title .cnt{font-size:10.5px;font-weight:800;opacity:.6;padding-bottom:4px}
+.search{margin:12px 20px 0;height:42px;background:#FFFFFF;border:1px solid #DEDEDA;border-radius:6px;display:flex;align-items:center;gap:9px;padding:0 13px;font-size:11.5px;font-weight:700;color:#7A7E84}
+.search svg{width:15px;height:15px;stroke:#7A7E84;fill:none;stroke-width:1.9;flex:0 0 auto}
+.chips{display:flex;gap:7px;padding:12px 20px 0;overflow:hidden}
+.chip{height:31px;padding:0 11px;border-radius:999px;border:1px solid #DEDEDA;background:#FFFFFF;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:#7A7E84;white-space:nowrap;flex:0 0 auto}
+.chip b{font-size:9.5px;opacity:.85}
+.chip.on{background:#E39A2B;border-color:#E39A2B;color:#12151A}
+.list{padding:12px 20px 0;display:flex;flex-direction:column;gap:10px}
+.ocard{background:#FFFFFF;border:1px solid #DEDEDA;border-radius:6px;padding:12px 13px}
+.ocard .r1{display:flex;align-items:center;justify-content:space-between}
+.oid{font-size:11px;font-weight:800;letter-spacing:.02em}
+.badge{font-size:9px;font-weight:800;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.b-run{background:#FBEEDA;color:#7A4E0C}
+.b-ok{background:#E4F1E9;color:#12512F}
+.b-wait{background:#E7ECF3;color:#2A4670}
+.ocard .cl{margin-top:9px;display:flex;align-items:center;gap:8px}
+.ocard .cl .n{font-size:12.5px;font-weight:800}
+.ocard .cl .ph{font-size:10px;font-weight:700;color:#7A7E84;direction:ltr}
+.ocard .svc{font-size:10.5px;font-weight:700;color:#7A7E84;margin-top:5px;line-height:1.5}
+.ocard .r3{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:9px;border-top:1px solid #DEDEDA}
+.ocard .dt{font-size:10px;font-weight:800;color:#7A7E84}
+.ocard .go{display:flex;align-items:center;gap:6px}
+.ocard .tot{font-family:'Archivo','El Messiri',sans-serif;font-size:14px;font-weight:700}
+.ocard .tot em{font-style:normal;font-family:'Space Grotesk','El Messiri',sans-serif;font-size:9.5px;font-weight:800;color:#7A7E84}
+.ocard .go svg{width:13px;height:13px;stroke:#7A7E84;fill:none;stroke-width:2;opacity:.6}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:62px;background:#12151A;border-top:1px solid #2A2F37;display:flex;align-items:stretch;padding:0 4px 5px}
+.tabbar a{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-family:'Space Grotesk','El Messiri',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:.06em;color:#828994;text-decoration:none;text-transform:uppercase}
+.tabbar a svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+.tabbar a.on{color:#E39A2B;background:linear-gradient(180deg,rgba(227,154,43,.10),rgba(227,154,43,0))}
+.tabbar a.on::before{content:"";position:absolute;top:0;left:9px;right:9px;height:2px;background:#E39A2B}
+.list{padding-bottom:88px}
+</style></head>
+<body><div class="screen">
+  <div class="top">
+    <div class="sbar"><span>9:41</span><div style="display:flex;gap:6px;align-items:center"><svg width="17" height="11" viewBox="0 0 17 11" fill="none"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg><svg width="23" height="11" viewBox="0 0 23 11" fill="none"><rect x="0.75" y="0.75" width="18" height="9.5" rx="2.6" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="2.5" width="13" height="6" rx="1.2" fill="currentColor"/><path d="M20.5 4v3c1-.3 1.5-.9 1.5-1.5S21.5 4.3 20.5 4z" fill="currentColor"/></svg></div></div>
+    <div class="apphead">
+      <div class="brand"><div class="dot">M</div><div><b>MERIDIAN</b><small>لوحة التحكم</small></div></div>
+      <div class="av">م</div>
+    </div>
+    <div class="title"><h1>الأوردرات</h1><div class="cnt">12 عقد</div></div>
+    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>ابحث برقم الطلب أو اسم العميل</div>
+  </div>
+  <div class="chips"><div class="chip on">الكل <b>12</b></div><div class="chip">مكتمل <b>5</b></div><div class="chip">قيد التنفيذ <b>4</b></div><div class="chip">بانتظار الدفع <b>2</b></div></div>
+  <div class="list"><div class="ocard">
+      <div class="r1"><span class="oid">MR-0912</span><span class="badge b-run">قيد التنفيذ</span></div>
+      <div class="cl"><span class="n">شركة النيل للإنشاءات</span><span class="ph">+20 100 118 4402</span></div>
+      <div class="svc">أعمال خرسانة مسلحة · المرحلة 2</div>
+      <div class="r3"><span class="dt">16 ديسمبر · 8:00 ص</span><div class="go"><span class="tot">1,240,000 <em>ج.م</em></span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+    </div>
+    <div class="ocard">
+      <div class="r1"><span class="oid">MR-0911</span><span class="badge b-ok">مكتمل</span></div>
+      <div class="cl"><span class="n">الأهرام للتعمير</span><span class="ph">+20 101 552 9074</span></div>
+      <div class="svc">توريد ورديات قلابات · 3 أيام</div>
+      <div class="r3"><span class="dt">16 ديسمبر · 7:30 ص</span><div class="go"><span class="tot">480,000 <em>ج.م</em></span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+    </div>
+    <div class="ocard">
+      <div class="r1"><span class="oid">MR-0910</span><span class="badge b-run">قيد التنفيذ</span></div>
+      <div class="cl"><span class="n">مجموعة الدلتا</span><span class="ph">+20 102 663 1188</span></div>
+      <div class="svc">هيكل خرساني · برج إداري</div>
+      <div class="r3"><span class="dt">15 ديسمبر · 9:00 ص</span><div class="go"><span class="tot">2,900,000 <em>ج.م</em></span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+    </div>
+    <div class="ocard">
+      <div class="r1"><span class="oid">MR-0909</span><span class="badge b-wait">بانتظار الدفع</span></div>
+      <div class="cl"><span class="n">بلتون للتطوير</span><span class="ph">+20 106 771 2240</span></div>
+      <div class="svc">تأجير مضخة خرسانة · 3 أيام</div>
+      <div class="r3"><span class="dt">15 ديسمبر · 11:00 ص</span><div class="go"><span class="tot">760,000 <em>ج.م</em></span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+    </div>
+    <div class="ocard">
+      <div class="r1"><span class="oid">MR-0908</span><span class="badge b-ok">مكتمل</span></div>
+      <div class="cl"><span class="n">حورس للمقاولات</span><span class="ph">+20 109 330 5512</span></div>
+      <div class="svc">أعمال طرق · 2.4 كم</div>
+      <div class="r3"><span class="dt">14 ديسمبر · 8:30 ص</span><div class="go"><span class="tot">1,120,000 <em>ج.م</em></span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+    </div>
+    </div>
+  <div class="tabbar"><a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5"/><rect x="13.5" y="3" width="7.5" height="7.5"/><rect x="3" y="13.5" width="7.5" height="7.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5"/></svg>نظرة عامة</a><a href="#" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>الأوردرات</a><a href="#"><svg viewBox="0 0 24 24"><path d="M2.5 17.5h19"/><path d="M4 17.5V10h3.5l3 3.5H15V8h3v9.5"/><circle cx="7" cy="19.5" r="1.6"/><circle cx="17.5" cy="19.5" r="1.6"/></svg>المعدات</a><a href="#"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14"/><path d="M6.5 9.5h4.5v5H6.5z"/><path d="M14 9.5h4M14 14h4"/></svg>العملاء</a></div>
+</div></body></html>

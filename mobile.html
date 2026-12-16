@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>MERIDIAN</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<style>
+/* S1 home */
+.h1hero{position:relative;height:412px;margin:0 0 0}
+.h1hero img{width:100%;height:100%;object-fit:cover}
+.h1hero .sc{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,10,.96) 4%,rgba(8,9,10,.72) 38%,rgba(8,9,10,.28) 68%,rgba(8,9,10,.5) 100%)}
+.h1hero .in{position:absolute;left:20px;right:20px;bottom:18px}
+.h1hero .mono{color:var(--amber);letter-spacing:.22em}
+.h1hero h1{font-family:'Archivo','El Messiri',sans-serif;font-weight:900;font-size:43px;line-height:.9;letter-spacing:-.04em;text-transform:uppercase;margin-top:12px;color:#fff}
+.h1hero p{font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.72);margin-top:11px;max-width:300px}
+.h1btns{display:flex;gap:8px;margin-top:16px}
+.h1btns .btn{flex:1;height:46px;font-size:11px}
+.stats{display:flex;background:var(--ink);color:#fff;border-top:1px solid rgba(255,255,255,.1)}
+.stats div{flex:1;padding:14px 0 15px;text-align:center;border-right:1px solid rgba(255,255,255,.1)}
+.stats div:last-child{border-right:0}
+.stats b{font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:18px;letter-spacing:-.02em;display:block}
+.stats span{font-size:8px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.5);display:block;margin-top:4px}
+.sec{padding:20px 20px 0}
+.sec .top{display:flex;align-items:baseline;justify-content:space-between}
+.sec .top .mono{color:var(--muted2)}
+.sec h2{font-family:'Archivo','El Messiri',sans-serif;font-weight:900;font-size:19px;letter-spacing:-.02em;text-transform:uppercase;margin-top:7px}
+.srv{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line2)}
+.srv .n{font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:10px;color:var(--amber);width:20px}
+.srv .t{flex:1;font-size:12.5px;font-weight:700}
+.srv .t small{display:block;font-size:9.5px;font-weight:600;color:var(--muted2);margin-top:2px}
+.srv .ar{width:22px;height:22px;border-radius:999px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center}
+.srv .ar svg{width:10px;height:10px;stroke:var(--ink);fill:none;stroke-width:2}
+.feat{position:relative;height:148px;border-radius:10px;overflow:hidden;margin:14px 20px 0}
+.feat img{width:100%;height:100%;object-fit:cover}
+.feat .ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,10,.9),rgba(8,9,10,.05) 62%)}
+.feat .lb{position:absolute;left:14px;bottom:12px;color:#fff}
+.feat .lb b{font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:15px;letter-spacing:-.01em;text-transform:uppercase;display:block}
+.feat .lb span{font-size:9.5px;color:rgba(255,255,255,.66);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.feat .tag{position:absolute;right:12px;top:12px;background:var(--amber);color:#161007;font-size:8.5px;font-weight:800;letter-spacing:.12em;padding:4px 7px;border-radius:4px}
+
+/* S2 projects */
+.p2head{padding:2px 20px 0}
+.p2head .mono{color:var(--muted2)}
+.p2head h1{font-family:'Archivo','El Messiri',sans-serif;font-weight:900;font-size:34px;letter-spacing:-.035em;text-transform:uppercase;margin-top:6px;line-height:.92}
+.p2head p{font-size:11px;color:var(--muted2);margin-top:8px;line-height:1.5}
+.fil{display:flex;gap:6px;padding:14px 0 0 20px;overflow:hidden}
+.fil span{flex:0 0 auto;height:30px;padding:0 11px;border-radius:6px;border:1px solid var(--line2);display:flex;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);background:#fff}
+.fil span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plist{padding:12px 20px 0;display:flex;flex-direction:column;gap:10px}
+#s2 .pcard .ph{height:108px}
+.pcard{background:#fff;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.pcard .ph{height:116px;position:relative;overflow:hidden}
+.pcard .ph img{width:100%;height:100%;object-fit:cover}
+.pcard .ph .yr{position:absolute;right:10px;top:10px;background:rgba(11,12,14,.78);color:#fff;font-size:9px;font-weight:800;letter-spacing:.1em;padding:3px 7px;border-radius:4px}
+.pcard .ph .cat{position:absolute;left:10px;top:10px;background:var(--amber);color:#161007;font-size:8.5px;font-weight:800;letter-spacing:.1em;padding:3px 7px;border-radius:4px;text-transform:uppercase}
+.pcard .bd{padding:11px 12px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.pcard h3{font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:14.5px;letter-spacing:-.01em;text-transform:uppercase}
+.pcard .meta{font-size:9.5px;font-weight:600;color:var(--muted2);margin-top:4px;letter-spacing:.02em}
+.pcard .val{font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:12px;white-space:nowrap;flex:0 0 auto}
+.pcard .bd > div:first-child{min-width:0}
+</style></head>
+<body>
+
+<!-- ===== S1 HOME ===== -->
+<div class="screen dk" id="s1">
+  <div class="sbar"><span>9:41</span><div class="icons"><i class="sig"></i><i class="bar-4"></i></div></div>
+  <div class="nav">
+    <div class="brand"><span class="mk"></span><span>MERIDIAN<small>CONSTRUCTION</small></span></div>
+    <div class="iconb"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+  </div>
+  <div class="h1hero">
+    <img src="assets/hero-sunset.jpg" alt="">
+    <div class="sc"></div>
+    <div class="in">
+      <div class="mono">Est. 1998 · Cairo · Gulf</div>
+      <h1>We build<br>what lasts.</h1>
+      <p>Design-build, civil works and industrial construction. 280 projects delivered, 1.4 million m² poured.</p>
+      <div class="h1btns">
+        <div class="btn btn-amber">Start a project</div>
+        <div class="btn btn-out">Our work</div>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div><b>280</b><span>PROJECTS</span></div>
+    <div><b>24</b><span>YEARS</span></div>
+    <div><b>1.4M</b><span>M² BUILT</span></div>
+    <div><b>0</b><span>LTI-FREE 3Y</span></div>
+  </div>
+  <div class="sec">
+    <div class="top"><div class="mono">What we do</div><div class="mono" style="color:var(--amber)">All 6 →</div></div>
+    <div style="margin-top:8px">
+      <div class="srv"><div class="n">01</div><div class="t">Design-build<small>Architecture, structure and MEP under one contract</small></div><div class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+      <div class="srv"><div class="n">02</div><div class="t">General contracting<small>Fixed price, weekly progress reports</small></div><div class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+      <div class="srv"><div class="n">03</div><div class="t">Civil &amp; infrastructure<small>Bridges, roads, water and utilities</small></div><div class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+    </div>
+  </div>
+  <div class="feat">
+    <img src="assets/proj-concrete.jpg" alt="">
+    <div class="ov"></div>
+    <div class="tag">2024</div>
+    <div class="lb"><b>Halcyon Tower</b><span>New Cairo · 42,000 m²</span></div>
+  </div>
+  <div class="fstack">
+    <div style="display:flex;align-items:center;gap:7px"><span class="fablab">ASK OUR AI</span>
+      <div class="fab ai"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.4-4.2A8 8 0 1121 12z"/><path d="M9 11h6M9 15h4"/></svg></div></div>
+    <div class="fab wa"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-2c1.8 1 3.9 1.6 6.1 1.6h.2C24.6 28.6 30 23.2 30 16.6 30 9.9 24.6 3 16 3zm0 23.3c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.6 1.2 1.2-4.5-.3-.4A11.9 11.9 0 014.5 16C4.5 9.6 9.7 5 16 5c6.4 0 11.5 4.6 11.5 11 0 6.1-5.1 10.3-11.5 10.3z"/><path d="M12.3 10.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.6 4.1 2.3.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3l-1.6-.8c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.2-.5.1-.1 0-.3 0-.4l-.7-1.8z"/></svg></div>
+  </div>
+</div>
+
+<!-- ===== S2 PROJECTS ===== -->
+<div class="screen" id="s2">
+  <div class="sbar"><span>9:41</span><div class="icons"><i class="sig"></i><i class="bar-4"></i></div></div>
+  <div class="nav">
+    <div class="brand"><span class="mk"></span><span>MERIDIAN<small>CONSTRUCTION</small></span></div>
+    <div class="iconb"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+  </div>
+  <div class="p2head">
+    <div class="mono">Portfolio · 280 delivered</div>
+    <h1>Projects</h1>
+    <p>Selected work from the last six years. Filter by sector, or open any project for scope, value and programme.</p>
+  </div>
+  <div class="fil"><span class="on">All 24</span><span>Commercial</span><span>Residential</span><span>Infrastructure</span><span>Industrial</span></div>
+  <div class="plist">
+    <div class="pcard">
+      <div class="ph"><img src="assets/proj-concrete.jpg" alt=""><span class="cat">Commercial</span><span class="yr">2024</span></div>
+      <div class="bd"><div><h3>Halcyon Tower</h3><div class="meta">New Cairo · 42,000 m² · 34 months</div></div><div class="val">EGP 480M</div></div>
+    </div>
+    <div class="pcard">
+      <div class="ph"><img src="assets/proj-brown.jpg" alt=""><span class="cat">Infrastructure</span><span class="yr">2023</span></div>
+      <div class="bd"><div><h3>Nile Link Bridge</h3><div class="meta">Qalyubia · 1.2 km · 6 lanes</div></div><div class="val">EGP 1.1B</div></div>
+    </div>
+    <div class="pcard">
+      <div class="ph"><img src="assets/aerial-site.jpg" alt=""><span class="cat">Industrial</span><span class="yr">2022</span></div>
+      <div class="bd"><div><h3>Meridian Logistics Hub</h3><div class="meta">6th of October · 96,000 m²</div></div><div class="val">EGP 720M</div></div>
+    </div>
+  </div>
+  <div class="fstack">
+    <div class="fab wa"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-2c1.8 1 3.9 1.6 6.1 1.6h.2C24.6 28.6 30 23.2 30 16.6 30 9.9 24.6 3 16 3zm0 23.3c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.6 1.2 1.2-4.5-.3-.4A11.9 11.9 0 014.5 16C4.5 9.6 9.7 5 16 5c6.4 0 11.5 4.6 11.5 11 0 6.1-5.1 10.3-11.5 10.3z"/><path d="M12.3 10.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.6 4.1 2.3.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3l-1.6-.8c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.2-.5.1-.1 0-.3 0-.4l-.7-1.8z"/></svg></div>
+  </div>
+</div>
+<style>
+/* S3 project detail */
+.pdhero{position:relative;height:300px;margin-top:-56px;color:#fff}
+.pdhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pdhero .sc{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,10,.92) 2%,rgba(8,9,10,.35) 45%,rgba(8,9,10,.45) 100%)}
+.pdhero .in{position:absolute;left:20px;right:20px;bottom:16px;color:#fff}
+.pdhero .tags{display:flex;gap:6px}
+.pdhero .tags span{font-size:8.5px;font-weight:800;letter-spacing:.12em;padding:4px 7px;border-radius:4px;text-transform:uppercase}
+.pdhero h1{font-family:'Archivo','El Messiri',sans-serif;font-weight:900;font-size:30px;letter-spacing:-.03em;text-transform:uppercase;margin-top:10px;line-height:.95}
+.pdhero p{font-size:10.5px;color:rgba(255,255,255,.7);margin-top:6px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line2);border-bottom:1px solid var(--line2)}
+.specs div{background:var(--paper);padding:11px 20px}
+.specs span{font-size:8.5px;font-weight:700;letter-spacing:.16em;color:var(--muted2);text-transform:uppercase;display:block}
+.specs b{font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:13px;display:block;margin-top:3px;letter-spacing:-.01em}
+.pdbody{padding:16px 20px 0}
+.pdbody .mono{color:var(--muted2)}
+.pdbody p{font-size:11.5px;line-height:1.65;color:#33373C;margin-top:8px}
+.pdbody .mono{color:#6C7076!important}
+.specs span{color:#6C7076}
+.specs b{color:#0B0C0E}
+.gal{display:flex;gap:6px;padding:14px 20px 0}
+.gal div{flex:1;height:78px;border-radius:6px;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover}
+.pdbar{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line2);padding:12px 20px 20px;display:flex;align-items:center;gap:10px;z-index:20}
+.pdbar .btn{flex:1;height:48px}
+.pdbar .sq{width:48px;height:48px;border-radius:8px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center}
+.pdbar .sq svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.7}
+
+/* S4 services */
+.s4{padding:2px 20px 0}
+.s4 .mono{color:var(--muted2)}
+.s4 h1{font-family:'Archivo','El Messiri',sans-serif;font-weight:900;font-size:34px;letter-spacing:-.035em;text-transform:uppercase;margin-top:6px;line-height:.92}
+.s4 p{font-size:10.5px;color:var(--muted2);margin-top:8px;line-height:1.55}
+.srow2{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line2);align-items:flex-start}
+.srow2 .ph{width:54px;height:54px;border-radius:8px;overflow:hidden;flex:0 0 auto;position:relative}
+.srow2 .ph img{width:100%;height:100%;object-fit:cover}
+.srow2 .ph .n{position:absolute;left:0;bottom:0;background:var(--amber);color:#161007;font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:9px;padding:2px 5px}
+.srow2 h3{font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:-.005em}
+.srow2 p{font-size:10.5px;line-height:1.5;color:#4A4E54;margin-top:4px}
+.srow2 .chips{display:flex;gap:4px;margin-top:6px}
+.srow2 .chips span{font-size:8.5px;font-weight:700;letter-spacing:.06em;color:var(--muted2);border:1px solid var(--line2);border-radius:3px;padding:2px 5px;text-transform:uppercase}
+.proc{display:flex;gap:0;margin:16px 20px 0;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.proc div{flex:1;padding:10px 8px;border-right:1px solid var(--line2)}
+.proc div:last-child{border-right:0}
+.proc b{font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:9px;color:var(--amber);letter-spacing:.06em}
+.proc span{display:block;font-size:9px;font-weight:700;margin-top:4px;letter-spacing:.02em}
+</style>
+
+<!-- ===== S3 PROJECT DETAIL ===== -->
+<div class="screen" id="s3">
+  <div class="pdhero">
+    <img src="assets/proj-concrete.jpg" alt="">
+    <div class="sc"></div>
+    <div class="sbar" style="position:relative;z-index:3"><span>9:41</span><div class="icons"><i class="sig"></i><i class="bar-4"></i></div></div>
+    <div class="nav" style="position:relative;z-index:3">
+      <div class="iconb"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div>
+      <div class="iconb"><svg viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4M5 19h14"/></svg></div>
+    </div>
+    <div class="in">
+      <div class="tags"><span style="background:var(--amber);color:#161007">Commercial</span><span style="border:1px solid rgba(255,255,255,.35);color:#fff">Completed 2024</span></div>
+      <h1>Halcyon Tower</h1>
+      <p>New Cairo · 42,000 m² · 26 floors</p>
+    </div>
+  </div>
+  <div style="background:#fff;color:var(--ink)"><div class="specs" style="background:var(--line2)">
+    <div><span>Client</span><b>Halcyon Development</b></div>
+    <div><span>Contract value</span><b>EGP 480M</b></div>
+    <div><span>Built area</span><b>42,000 m²</b></div>
+    <div><span>Programme</span><b>34 months</b></div>
+    <div><span>Scope</span><b>Structure + envelope</b></div>
+    <div><span>Status</span><b style="color:#1B7F4B">Handed over</b></div>
+  </div>
+  <div class="pdbody" style="color:var(--ink)">
+    <div class="mono">The brief</div>
+    <p>A 26-floor mixed-use tower on a 3,800 m² plot with two basement levels, built next to a live metro line. We ran a top-down excavation with a secant pile wall to keep the tunnel within 4 mm of movement, and poured the frame on a 6-day floor cycle.</p>
+    <div class="gal">
+      <div><img src="assets/proj-stairs.jpg" alt=""></div>
+      <div><img src="assets/rebar.jpg" alt=""></div>
+      <div><img src="assets/worker-floor.jpg" alt=""></div>
+    </div>
+    <div style="display:flex;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line2)">
+      <div><div class="mono" style="color:var(--muted2)">Concrete</div><div class="disp" style="font-size:16px;margin-top:4px">31,400 m³</div></div>
+      <div><div class="mono" style="color:var(--muted2)">Steel</div><div class="disp" style="font-size:16px;margin-top:4px">4,900 t</div></div>
+      <div><div class="mono" style="color:var(--muted2)">Peak crew</div><div class="disp" style="font-size:16px;margin-top:4px">420</div></div>
+    </div>
+  </div>
+  </div>
+  <div class="pdbar">
+    <div class="sq"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M12 16V4M8 8l4-4 4 4"/></svg></div>
+    <div class="btn btn-amber">Request a similar quote</div>
+  </div>
+</div>
+
+<!-- ===== S4 SERVICES ===== -->
+<div class="screen" id="s4">
+  <div class="sbar"><span>9:41</span><div class="icons"><i class="sig"></i><i class="bar-4"></i></div></div>
+  <div class="nav">
+    <div class="brand"><span class="mk"></span><span>MERIDIAN<small>CONSTRUCTION</small></span></div>
+    <div class="iconb"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+  </div>
+  <div class="s4">
+    <div class="mono">Capabilities · 6 divisions</div>
+    <h1>What we do</h1>
+    <p>One contractor from feasibility to handover. Every division runs on the same programme, the same QA file and the same weekly report.</p>
+  </div>
+  <div style="padding:6px 20px 0">
+    <div class="srow2"><div class="ph"><img src="assets/proj-concrete.jpg" alt=""><span class="n">01</span></div>
+      <div><h3>Design-build</h3><p>Architecture, structure and MEP under one contract, with a guaranteed maximum price.</p>
+      <div class="chips"><span>GMP</span><span>BIM LOD 400</span></div></div></div>
+    <div class="srow2"><div class="ph"><img src="assets/pouring.jpg" alt=""><span class="n">02</span></div>
+      <div><h3>General contracting</h3><p>Fixed-price construction with weekly progress, cost and safety reporting.</p>
+      <div class="chips"><span>Fixed price</span><span>Weekly report</span></div></div></div>
+    <div class="srow2"><div class="ph"><img src="assets/aerial-site.jpg" alt=""><span class="n">03</span></div>
+      <div><h3>Civil &amp; infrastructure</h3><p>Bridges, roads, water treatment and utilities, including night works on live roads.</p>
+      <div class="chips"><span>Bridges</span><span>Water</span><span>Roads</span></div></div></div>
+    <div class="srow2"><div class="ph"><img src="assets/crane.jpg" alt=""><span class="n">04</span></div>
+      <div><h3>Industrial &amp; MEP</h3><p>Plants, warehouses and process systems, from foundations to commissioning.</p>
+      <div class="chips"><span>Turnkey</span><span>Commissioning</span></div></div></div>
+    <div class="srow2"><div class="ph"><img src="assets/team-site.jpg" alt=""><span class="n">05</span></div>
+      <div><h3>Renovation &amp; retrofit</h3><p>Structural strengthening and fit-out in occupied buildings, with phased handovers.</p>
+      <div class="chips"><span>Occupied sites</span></div></div></div>
+    <div class="srow2" style="border-bottom:0"><div class="ph"><img src="assets/finishing.jpg" alt=""><span class="n">06</span></div>
+      <div><h3>Project management</h3><p>Owner's representative, cost control and programme recovery on stalled projects.</p>
+      <div class="chips"><span>Cost control</span><span>Recovery</span></div></div></div>
+  </div>
+  <div class="proc">
+    <div><b>01</b><span>Survey</span></div>
+    <div><b>02</b><span>Design</span></div>
+    <div><b>03</b><span>Build</span></div>
+    <div><b>04</b><span>Handover</span></div>
+  </div>
+  <div style="display:flex;gap:8px;margin:12px 20px 0">
+    <div class="btn btn-dark" style="flex:1;height:46px;font-size:11px">Start a project</div>
+    <div class="btn" style="flex:1;height:46px;font-size:11px;border:1px solid var(--line2);color:var(--ink)">Download profile</div>
+  </div>
+  </div>
+<style>
+/* S5 equipment */
+.eq{padding:2px 20px 0}
+.eq .mono{color:var(--muted2)}
+.eq h1{font-family:'Archivo','El Messiri',sans-serif;font-weight:900;font-size:34px;letter-spacing:-.035em;text-transform:uppercase;margin-top:6px;line-height:.92}
+.eq p{font-size:11px;color:var(--muted2);margin-top:8px;line-height:1.55}
+.eqgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:14px 20px 0}
+.eqcard{background:#fff;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.eqcard .ph{height:80px;position:relative;overflow:hidden}
+.eqcard .ph img{width:100%;height:100%;object-fit:cover}
+.eqcard .ph .q{position:absolute;right:7px;top:7px;background:var(--ink);color:#fff;font-size:8.5px;font-weight:800;letter-spacing:.08em;padding:2px 6px;border-radius:3px}
+.eqcard .bd{padding:9px 10px 10px}
+.eqcard h4{font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:11.5px;text-transform:uppercase;letter-spacing:-.005em;line-height:1.15}
+.eqcard .sp{font-size:9.5px;font-weight:600;color:var(--muted2);margin-top:4px;line-height:1.45}
+.eqfoot{display:flex;align-items:center;gap:10px;margin:14px 20px 0;padding:12px 14px;background:var(--ink);color:#fff;border-radius:8px}
+.eqfoot b{font-size:11.5px;font-weight:700;flex:1}
+.eqfoot span{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-weight:800}
+
+/* S6 team */
+.tm{padding:2px 20px 0}
+.tm .mono{color:var(--muted2)}
+.tm h1{font-family:'Archivo','El Messiri',sans-serif;font-weight:900;font-size:34px;letter-spacing:-.035em;text-transform:uppercase;margin-top:6px;line-height:.92}
+.tm p{font-size:11px;color:var(--muted2);margin-top:8px;line-height:1.55}
+.lead{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line2)}
+.lead .ph{width:52px;height:52px;border-radius:6px;overflow:hidden;flex:0 0 auto}
+.lead .ph img{width:100%;height:100%;object-fit:cover}
+.lead h4{font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:-.005em}
+.lead .role{font-size:10px;font-weight:600;color:var(--muted2);margin-top:2px}
+.lead .yrs{font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:11px;color:var(--amber)}
+.crewnum{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;margin:14px 20px 0;background:#fff}
+.crewnum div{flex:1;padding:11px 10px;border-right:1px solid var(--line2)}
+.crewnum div:last-child{border-right:0}
+.crewnum b{font-family:'Archivo','El Messiri',sans-serif;font-weight:800;font-size:17px;display:block;letter-spacing:-.02em}
+.crewnum span{font-size:8.5px;font-weight:700;letter-spacing:.1em;color:var(--muted2);text-transform:uppercase}
+.certs{margin:12px 20px 0}
+.certs .h{font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--muted2);text-transform:uppercase}
+.certs .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.certs .row span{font-size:9.5px;font-weight:700;border:1px solid var(--line2);background:#fff;border-radius:4px;padding:5px 8px;letter-spacing:.03em}
+
+/* S7 quote */
+.qf{padding:2px 20px 0}
+.qf .mono{color:var(--muted2)}
+.qf h1{font-family:'Archivo','El Messiri',sans-serif;font-weight:900;font-size:32px;letter-spacing:-.035em;text-transform:uppercase;margin-top:6px;line-height:.94}
+.qf .sub{font-size:11px;color:var(--muted2);margin-top:8px;line-height:1.5}
+.flabel{font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--muted2);text-transform:uppercase;margin-top:16px}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fchips span{height:32px;padding:0 11px;border-radius:5px;border:1px solid var(--line2);display:flex;align-items:center;font-size:10.5px;font-weight:700;color:var(--ink2);background:#fff}
+.fchips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.finput{height:44px;border-radius:6px;border:1px solid var(--line2);background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:11.5px;font-weight:600;margin-top:8px}
+.finput .ph{color:#9A9EA4}
+.finput svg{width:14px;height:14px;stroke:#6C7076;fill:none;stroke-width:1.8}
+.frow2{display:flex;gap:8px}
+.frow2 .finput{flex:1}
+.farea{height:72px;border-radius:6px;border:1px solid var(--line2);background:#fff;padding:11px 12px;font-size:11.5px;font-weight:600;color:#9A9EA4;margin-top:8px}
+.slider{height:4px;border-radius:999px;background:#DDD8D0;position:relative;margin:16px 2px 0}
+.slider .fill{position:absolute;left:0;top:0;bottom:0;width:62%;background:var(--ink);border-radius:999px}
+.slider .knob{position:absolute;left:62%;top:50%;width:18px;height:18px;border-radius:999px;background:var(--amber);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transform:translate(-50%,-50%)}
+.qbtn{height:50px;border-radius:6px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:18px}
+</style>
+
+<!-- ===== S5 EQUIPMENT ===== -->
+<div class="screen" id="s5">
+  <div class="sbar"><span>9:41</span><div class="icons"><i class="sig"></i><i class="bar-4"></i></div></div>
+  <div class="nav">
+    <div class="brand"><span class="mk"></span><span>MERIDIAN<small>CONSTRUCTION</small></span></div>
+    <div class="iconb"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+  </div>
+  <div class="eq">
+    <div class="mono">Plant &amp; fleet · owned</div>
+    <h1>Our<br>machines</h1>
+    <p>We own the plant, so the programme does not wait on a rental yard. 34 units, in-house maintenance, GPS-tracked utilisation.</p>
+  </div>
+  <div class="eqgrid">
+    <div class="eqcard"><div class="ph"><img src="assets/eq-excavator.jpg" alt=""><span class="q">×3</span></div>
+      <div class="bd"><h4>CAT 336 excavator</h4><div class="sp">36 t · 2.4 m³ bucket<br>GPS grade control</div></div></div>
+    <div class="eqcard"><div class="ph"><img src="assets/eq-towercrane.jpg" alt=""><span class="q">×2</span></div>
+      <div class="bd"><h4>Liebherr 150 EC-B</h4><div class="sp">8 t at 45 m · 60 m hook<br>Climbing frame</div></div></div>
+    <div class="eqcard"><div class="ph"><img src="assets/eq-bomag.jpg" alt=""><span class="q">×4</span></div>
+      <div class="bd"><h4>Bomag BW 213</h4><div class="sp">13 t single drum<br>Compaction control</div></div></div>
+    <div class="eqcard"><div class="ph"><img src="assets/eq-truck2.jpg" alt=""><span class="q">×12</span></div>
+      <div class="bd"><h4>MAN TGS 41.480</h4><div class="sp">8×4 tipper · 20 m³<br>Fleet-tracked</div></div></div>
+    <div class="eqcard"><div class="ph"><img src="assets/eq-pump.jpg" alt=""><span class="q">×2</span></div>
+      <div class="bd"><h4>Putzmeister BSF 36</h4><div class="sp">36 m boom · 160 m³/h<br>Operator included</div></div></div>
+    <div class="eqcard"><div class="ph"><img src="assets/eq-backhoe.jpg" alt=""><span class="q">×6</span></div>
+      <div class="bd"><h4>JCB 3CX backhoe</h4><div class="sp">1 m³ bucket · 4×4<br>Site support</div></div></div>
+  </div>
+  
+  <div class="fstack">
+    <div class="fab ai"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.4-4.2A8 8 0 1121 12z"/><path d="M9 11h6M9 15h4"/></svg></div>
+    <div class="fab wa"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-2c1.8 1 3.9 1.6 6.1 1.6h.2C24.6 28.6 30 23.2 30 16.6 30 9.9 24.6 3 16 3zm0 23.3c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.6 1.2 1.2-4.5-.3-.4A11.9 11.9 0 014.5 16C4.5 9.6 9.7 5 16 5c6.4 0 11.5 4.6 11.5 11 0 6.1-5.1 10.3-11.5 10.3z"/><path d="M12.3 10.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.6 4.1 2.3.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3l-1.6-.8c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.2-.5.1-.1 0-.3 0-.4l-.7-1.8z"/></svg></div>
+  </div>
+</div>
+
+<!-- ===== S6 TEAM ===== -->
+<div class="screen" id="s6">
+  <div class="sbar"><span>9:41</span><div class="icons"><i class="sig"></i><i class="bar-4"></i></div></div>
+  <div class="nav">
+    <div class="brand"><span class="mk"></span><span>MERIDIAN<small>CONSTRUCTION</small></span></div>
+    <div class="iconb"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+  </div>
+  <div class="tm">
+    <div class="mono">People · 640 on payroll</div>
+    <h1>The team</h1>
+    <p>Site engineers, foremen and plant operators on our own payroll, not a rotating labour broker. The same people from kick-off to handover.</p>
+  </div>
+  <div class="crewnum">
+    <div><b>640</b><span>Staff</span></div>
+    <div><b>48</b><span>Engineers</span></div>
+    <div><b>18</b><span>Avg years</span></div>
+  </div>
+  <div style="padding:14px 20px 0">
+    <div class="mono" style="color:var(--muted2);font-size:9px;letter-spacing:.16em">Leadership</div>
+    <div style="margin-top:6px">
+      <div class="lead"><div class="ph"><img src="assets/team-portrait.jpg" alt=""></div>
+        <div style="flex:1"><h4>Eng. Hany Sabry</h4><div class="role">Managing director</div></div><div class="yrs">26 yrs</div></div>
+      <div class="lead"><div class="ph"><img src="assets/team-two.jpg" alt=""></div>
+        <div style="flex:1"><h4>Eng. Nour El-Din Fahmy</h4><div class="role">Head of civil works</div></div><div class="yrs">19 yrs</div></div>
+      <div class="lead"><div class="ph"><img src="assets/hardhats.jpg" alt=""></div>
+        <div style="flex:1"><h4>Eng. Salma Rashad</h4><div class="role">HSE director</div></div><div class="yrs">14 yrs</div></div>
+      <div class="lead" style="border-bottom:0"><div class="ph"><img src="assets/team-site.jpg" alt=""></div>
+        <div style="flex:1"><h4>Eng. Tarek Amin</h4><div class="role">Plant &amp; equipment</div></div><div class="yrs">21 yrs</div></div>
+    </div>
+  </div>
+  <div class="certs">
+    <div class="h">Certifications</div>
+    <div class="row"><span>ISO 9001:2015</span><span>ISO 45001:2018</span><span>Grade 1 contractor</span><span>LEED AP</span></div>
+  </div>
+  <div class="fstack">
+    <div class="fab ai"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.4-4.2A8 8 0 1121 12z"/><path d="M9 11h6M9 15h4"/></svg></div>
+    <div class="fab wa"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-2c1.8 1 3.9 1.6 6.1 1.6h.2C24.6 28.6 30 23.2 30 16.6 30 9.9 24.6 3 16 3zm0 23.3c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.6 1.2 1.2-4.5-.3-.4A11.9 11.9 0 014.5 16C4.5 9.6 9.7 5 16 5c6.4 0 11.5 4.6 11.5 11 0 6.1-5.1 10.3-11.5 10.3z"/><path d="M12.3 10.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.6 4.1 2.3.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3l-1.6-.8c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.2-.5.1-.1 0-.3 0-.4l-.7-1.8z"/></svg></div>
+  </div>
+</div>
+<!-- ===== S7 REQUEST A QUOTE ===== -->
+<div class="screen" id="s7">
+  <div class="sbar"><span>9:41</span><div class="icons"><i class="sig"></i><i class="bar-4"></i></div></div>
+  <div class="nav">
+    <div class="brand"><span class="mk"></span><span>MERIDIAN<small>CONSTRUCTION</small></span></div>
+    <div class="iconb"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+  </div>
+  <div class="qf">
+    <div class="mono">Step 1 of 2 · no obligation</div>
+    <h1>Request<br>a quote</h1>
+    <div class="sub">Tell us what you are building. You get a budget range and a programme in one business day.</div>
+
+    <div class="flabel">Project type</div>
+    <div class="fchips"><span class="on">Commercial</span><span>Residential</span><span>Industrial</span><span>Infrastructure</span><span>Renovation</span></div>
+
+    <div class="flabel">Location</div>
+    <div class="finput"><span>New Cairo · plot 14, sector B</span><svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
+
+    <div class="flabel">Scale &amp; budget</div>
+    <div class="frow2">
+      <div class="finput"><span class="ph">Built area m²</span></div>
+      <div class="finput"><span>EGP 60–120M</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+    </div>
+    <div class="slider"><div class="fill"></div><div class="knob"></div></div>
+    <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:8.5px;font-weight:700;letter-spacing:.1em;color:#9A9EA4"><span>EGP 10M</span><span>EGP 500M+</span></div>
+
+    <div class="flabel">Programme</div>
+    <div class="fchips"><span>Under 6 months</span><span class="on">6–12 months</span><span>12–24 months</span><span>24+</span></div>
+
+    <div class="flabel">Brief</div>
+    <div class="farea">26 floors, two basements, structure and envelope only. Tender drawings ready, need a price by mid-January.</div>
+
+    <div class="frow2" style="margin-top:12px">
+      <div class="finput"><span class="ph">Your name</span></div>
+      <div class="finput"><span class="ph">Phone</span></div>
+    </div>
+    <div class="qbtn">Send request</div>
+    <div style="text-align:center;font-size:9px;font-weight:700;color:#9A9EA4;margin-top:9px;letter-spacing:.04em">REPLY WITHIN 1 BUSINESS DAY · NDA ON REQUEST</div>
+  </div>
+</div>
+
+</body></html>
